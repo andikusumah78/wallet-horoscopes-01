@@ -27,13 +27,19 @@ MAX_WORDS = 20
 
 def validate(text: str) -> str:
     """Enforce the gate: UTF-8 text of 1 to 140 characters, not only
-    white space, on a single line, at most 20 words. Returns the text
-    unchanged."""
+    white space, on a single line, at most 20 words, with no leading
+    or trailing whitespace and no double spaces (a judged one-liner
+    should read cleanly, with every character earning its place).
+    Returns the text unchanged."""
     assert GATE_MIN_CHARS <= len(text) <= GATE_MAX_CHARS, (
         f"line is {len(text)} chars, gate is "
         f"{GATE_MIN_CHARS}-{GATE_MAX_CHARS}"
     )
     assert text.strip(), "line must not be only white space"
+    assert text == text.strip(), (
+        "line must not have leading or trailing whitespace"
+    )
+    assert "  " not in text, "line must not contain double spaces"
     assert "\n" not in text, "entry must be a single line"
     assert all(ord(c) >= 32 or c in "\t" for c in text), "no control chars"
     words = text.split()
